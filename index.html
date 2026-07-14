@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23173f6b'/%3E%3Cpath d='M13 43V21h8l11 13 11-13h8v22h-8V32L32 45 21 32v11z' fill='white'/%3E%3C/svg%3E">
+  <title>Reporte | Necesidad y brecha territorial de CSMC en el Perú, 2026</title>
+  <style>
+    :root {
+      --navy: #173f6b;
+      --navy-deep: #0b2746;
+      --blue: #0f6fc6;
+      --cyan: #00a4d6;
+      --teal: #00a99d;
+      --green: #15996f;
+      --orange: #ef8b17;
+      --red: #d4314b;
+      --ice: #eaf5fb;
+      --mint: #e8f7f3;
+      --sand: #fff4e5;
+      --mist: #f4f7fa;
+      --ink: #172536;
+      --muted: #607287;
+      --line: #d8e2ec;
+      --white: #fff;
+      --shadow: 0 14px 40px rgba(16, 52, 86, .11);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(15,111,198,.035) 1px, transparent 1px),
+        linear-gradient(rgba(15,111,198,.035) 1px, transparent 1px),
+        #eef3f7;
+      background-size: 44px 44px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    a { color: var(--blue); }
+    button, input { font: inherit; }
+
+    .skip-link {
+      position: fixed;
+      left: 18px;
+      top: -60px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 7px;
+    }
+    .skip-link:focus { top: 18px; }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 67px;
+      padding: 9px max(24px, calc((100vw - 1180px) / 2));
+      color: #fff;
+      background: rgba(11, 39, 70, .96);
+      border-bottom: 4px solid var(--cyan);
+      box-shadow: 0 7px 24px rgba(5, 26, 47, .2);
+      backdrop-filter: blur(10px);
+    }
+
+    .toolbar-title { display: flex; align-items: center; gap: 12px; min-width: 270px; }
+    .toolbar-title strong { display: block; font-size: 14px; line-height: 1.15; }
+    .toolbar-title span { display: block; margin-top: 2px; color: #b8d2e5; font-size: 11px; }
+
+    .mini-brand {
+      display: inline-flex;
+      overflow: hidden;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .05em;
+    }
+    .mini-brand b { padding: 7px 8px; }
+    .mini-brand b:first-child { background: var(--red); }
+    .mini-brand b:last-child { background: #235986; }
+
+    .toolbar nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+    .toolbar nav a {
+      padding: 7px 9px;
+      border-radius: 999px;
+      color: #dceaf4;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .toolbar nav a:hover, .toolbar nav a:focus-visible { color: #fff; background: rgba(255,255,255,.12); outline: none; }
+
+    .print-btn {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(255,255,255,.1);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .print-btn:hover, .print-btn:focus-visible { background: var(--blue); outline: 2px solid #fff; outline-offset: 2px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 86% 16%, rgba(0, 208, 217, .22), transparent 27%),
+        radial-gradient(circle at 95% 100%, rgba(16, 207, 155, .2), transparent 34%),
+        linear-gradient(135deg, var(--navy-deep) 0%, #174b78 58%, #0e758b 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 9px;
+      background: linear-gradient(90deg, var(--red) 0 18%, #fff 18% 20%, var(--cyan) 20% 73%, #12b98a 73%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -170px;
+      bottom: -280px;
+      width: 750px;
+      height: 750px;
+      border: 82px solid rgba(255,255,255,.055);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 72px 24px 62px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: #bde8f5;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 29px; height: 4px; border-radius: 9px; background: #17dfd2; }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 880px; margin-bottom: 20px; font-size: clamp(42px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -.045em; }
+    .hero-lead { max-width: 850px; margin-bottom: 0; color: #d8ecf7; font-size: 21px; line-height: 1.42; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .hero-meta span {
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      color: #d9edf6;
+      background: rgba(255,255,255,.08);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 43px;
+    }
+
+    .hero-metric {
+      min-height: 133px;
+      padding: 21px 21px 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      background: rgba(4, 30, 54, .27);
+      backdrop-filter: blur(5px);
+    }
+    .hero-metric strong { display: block; color: #fff; font-size: 45px; line-height: .95; letter-spacing: -.04em; }
+    .hero-metric span { display: block; margin-top: 11px; color: #c9e5f2; font-size: 13px; line-height: 1.3; }
+    .hero-metric.recommended { border-color: #3ee5d9; background: rgba(0, 169, 157, .18); }
+
+    .report { max-width: 1180px; margin: 0 auto; padding: 42px 24px 80px; }
+
+    .notice {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 17px;
+      align-items: start;
+      margin-bottom: 30px;
+      padding: 18px 21px;
+      border: 1px solid #f2d7b1;
+      border-radius: 13px;
+      color: #6e430b;
+      background: var(--sand);
+    }
+    .notice > b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; background: var(--orange); }
+    .notice p { margin: 0; font-size: 14px; line-height: 1.45; }
+
+    .section {
+      margin: 0 0 30px;
+      padding: 38px 42px 42px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.97);
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 27px;
+    }
+    .section-no { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 13px; color: #fff; background: var(--navy); font-size: 21px; font-weight: 900; }
+    .section h2 { margin-bottom: 6px; color: var(--navy-deep); font-size: 34px; line-height: 1.1; letter-spacing: -.025em; }
+    .section-subtitle { margin: 0; color: var(--muted); font-size: 17px; }
+
+    .lead { color: #344a61; font-size: 18px; line-height: 1.62; }
+    .lead:last-child { margin-bottom: 0; }
+
+    .three-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; margin-top: 24px; }
+    .mini-card { padding: 21px 21px 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .mini-card .icon { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 10px; color: #fff; background: var(--blue); font-weight: 900; }
+    .mini-card:nth-child(2) .icon { background: var(--teal); }
+    .mini-card:nth-child(3) .icon { background: var(--orange); }
+    .mini-card h3 { margin-bottom: 8px; color: var(--navy); font-size: 17px; }
+    .mini-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    .question-box {
+      position: relative;
+      overflow: hidden;
+      padding: 31px 34px;
+      border-left: 8px solid var(--cyan);
+      border-radius: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy) 68%, #126c89);
+    }
+    .question-box::after { content: "?"; position: absolute; right: 24px; top: -28px; color: rgba(255,255,255,.07); font-size: 190px; font-weight: 900; line-height: 1; }
+    .question-label { display: block; margin-bottom: 12px; color: #75e4dc; font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .question-text { position: relative; z-index: 2; max-width: 960px; margin: 0; font-size: 27px; font-weight: 800; line-height: 1.34; letter-spacing: -.015em; }
+
+    .estimand {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 18px;
+      margin-top: 19px;
+      padding: 17px 20px;
+      border-radius: 12px;
+      color: #31506b;
+      background: var(--ice);
+      font-size: 14px;
+    }
+    .estimand strong { color: var(--navy); }
+
+    .method-grid { display: grid; grid-template-columns: .88fr 1.12fr; gap: 24px; }
+    .method-list { counter-reset: method; display: grid; gap: 12px; }
+    .method-item {
+      counter-increment: method;
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 13px;
+      padding: 16px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .method-item::before { content: counter(method); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: #fff; background: var(--blue); font-weight: 900; }
+    .method-item h3 { margin-bottom: 4px; color: var(--navy); font-size: 15px; }
+    .method-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.42; }
+
+    .formula-panel { padding: 23px; border: 1px solid var(--line); border-radius: 14px; background: var(--mist); }
+    .formula-card { padding: 18px 20px; border-radius: 11px; background: #fff; box-shadow: 0 5px 18px rgba(20, 57, 92, .06); }
+    .formula-card + .formula-card { margin-top: 13px; }
+    .formula-card h3 { margin-bottom: 9px; color: var(--navy); font-size: 15px; }
+    .formula { color: var(--navy-deep); font-family: "Courier New", monospace; font-size: 20px; font-weight: 900; line-height: 1.45; }
+    .formula-small { margin-top: 7px; color: var(--muted); font-size: 12.5px; line-height: 1.42; }
+
+    .anchors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 13px; }
+    .anchor { padding: 11px 8px; border-radius: 9px; color: #376079; background: var(--ice); text-align: center; font-size: 11px; line-height: 1.25; }
+    .anchor strong { display: block; color: var(--navy); font-size: 13px; }
+
+    .method-note { margin-top: 20px; padding: 16px 19px; border-left: 5px solid var(--orange); border-radius: 0 10px 10px 0; color: #6f430b; background: var(--sand); font-size: 13.5px; }
+
+    .result-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 25px; }
+    .result-metric { padding: 19px 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .result-metric strong { display: block; color: var(--navy-deep); font-size: 37px; line-height: 1; letter-spacing: -.035em; }
+    .result-metric span { display: block; margin-top: 8px; color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+    .result-metric.primary { border: 2px solid var(--teal); background: var(--mint); }
+    .result-metric.primary strong { color: #08776f; }
+    .result-metric.gap strong { color: var(--red); }
+
+    .result-block { margin-top: 25px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .result-block h3 { margin-bottom: 7px; color: var(--navy); font-size: 22px; }
+    .result-block > p { color: var(--muted); font-size: 14px; }
+
+    .scenario-list { display: grid; gap: 12px; margin-top: 18px; }
+    .scenario-row { display: grid; grid-template-columns: 180px 1fr 86px 150px; gap: 14px; align-items: center; }
+    .scenario-name { color: #38516a; font-size: 13px; font-weight: 800; }
+    .bar-track { height: 15px; border-radius: 999px; background: #e5edf3; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    .scenario-row.central .bar-fill { background: linear-gradient(90deg, var(--teal), #15c797); }
+    .scenario-required { color: var(--navy); font-size: 17px; font-weight: 900; text-align: right; }
+    .scenario-gap { color: var(--red); font-size: 13px; font-weight: 800; text-align: right; }
+
+    .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+    .insight { padding: 18px; border-left: 5px solid var(--cyan); border-radius: 10px; background: var(--mist); }
+    .insight:nth-child(2) { border-left-color: var(--teal); }
+    .insight:nth-child(3) { border-left-color: var(--orange); }
+    .insight strong { display: block; color: var(--navy-deep); font-size: 25px; line-height: 1; }
+    .insight span { display: block; margin-top: 7px; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid #e1e9f0; text-align: right; vertical-align: middle; }
+    th { color: #fff; background: var(--navy); font-size: 11.5px; line-height: 1.2; }
+    th:first-child, td:first-child { text-align: left; }
+    tbody tr:nth-child(even) td { background: #f7fafc; }
+    td { color: #3f5368; font-size: 12.5px; }
+    tfoot td { color: #fff; background: var(--navy-deep); font-weight: 900; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+
+    .historical-note { margin-top: 10px; color: var(--muted); font-size: 11.5px; }
+
+    .region-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 18px 0 11px; }
+    .region-toolbar label { color: var(--navy); font-size: 12px; font-weight: 800; }
+    .region-toolbar input { width: min(360px, 100%); margin-left: 8px; padding: 9px 12px; border: 1px solid #b9cad8; border-radius: 8px; color: var(--ink); background: #fff; }
+    .region-toolbar input:focus { outline: 3px solid rgba(15,111,198,.18); border-color: var(--blue); }
+    .region-count { color: var(--muted); font-size: 12px; }
+
+    .regional-table { min-width: 940px; }
+    .regional-table th:nth-child(5), .regional-table th:nth-child(7), .regional-table th:nth-child(8) { background: #086d76; }
+    .regional-table td:first-child { color: var(--navy-deep); font-weight: 800; }
+    .regional-table td:nth-child(7) { color: #086c66; background: #eefaf8; font-weight: 800; }
+    .regional-table tbody tr:nth-child(even) td:nth-child(7) { background: #e5f6f3; }
+
+    .gap-badge { display: inline-grid; place-items: center; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 999px; color: #fff; background: var(--red); font-size: 12px; font-weight: 900; }
+    .gap-badge.medium { background: var(--orange); }
+    .gap-badge.low { background: var(--blue); }
+    .gap-badge.zero { color: #0e674d; background: #d8f1e8; }
+
+    .interpretation-list { display: grid; gap: 18px; }
+    .interpretation-item { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; }
+    .finding, .meaning { padding: 20px 22px; }
+    .finding { background: var(--mist); }
+    .meaning { border-left: 5px solid var(--teal); background: #fff; }
+    .cell-label { display: block; margin-bottom: 7px; color: var(--blue); font-size: 10px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+    .meaning .cell-label { color: var(--teal); }
+    .finding p, .meaning p { margin: 0; color: #3c5166; font-size: 14px; line-height: 1.48; }
+
+    .recommendation-box {
+      margin-top: 24px;
+      padding: 27px 29px;
+      border-radius: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy) 65%, #0d6d84);
+    }
+    .recommendation-box h3 { margin-bottom: 12px; color: #fff; font-size: 23px; }
+    .recommendation-box p { margin-bottom: 0; color: #d9eaf4; font-size: 16px; }
+
+    .limits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 24px; }
+    .limit-card { padding: 18px 19px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+    .limit-card h3 { margin-bottom: 8px; color: var(--navy); font-size: 15px; }
+    .limit-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+
+    .sources { padding: 25px 30px; border-radius: 14px; color: #dcebf4; background: var(--navy-deep); }
+    .sources h2 { margin-bottom: 12px; color: #fff; font-size: 22px; }
+    .sources ul { margin: 0; padding-left: 21px; }
+    .sources li { margin: 5px 0; font-size: 12.5px; }
+    .sources a { color: #8ce7df; }
+    .report-footer { margin-top: 20px; color: #708195; font-size: 11px; text-align: center; }
+
+    @media (max-width: 900px) {
+      .toolbar { align-items: flex-start; }
+      .toolbar nav { display: none; }
+      .metric-grid, .result-metrics { grid-template-columns: repeat(2, 1fr); }
+      .three-grid, .insights { grid-template-columns: 1fr; }
+      .method-grid, .interpretation-item { grid-template-columns: 1fr; }
+      .meaning { border-left: 0; border-top: 5px solid var(--teal); }
+      .scenario-row { grid-template-columns: 130px 1fr 64px; }
+      .scenario-gap { grid-column: 2 / 4; }
+      .limits { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .toolbar { padding: 9px 13px; }
+      .toolbar-title span { display: none; }
+      .hero-inner { padding: 55px 18px 42px; }
+      .hero-lead { font-size: 18px; }
+      .metric-grid, .result-metrics { grid-template-columns: 1fr; }
+      .report { padding: 25px 12px 55px; }
+      .section { padding: 27px 20px 30px; }
+      .section-heading { grid-template-columns: 45px 1fr; gap: 13px; }
+      .section-no { width: 42px; height: 42px; }
+      .section h2 { font-size: 28px; }
+      .three-grid { grid-template-columns: 1fr; }
+      .question-text { font-size: 22px; }
+      .estimand { grid-template-columns: 1fr; }
+      .region-toolbar { align-items: stretch; flex-direction: column; }
+      .region-toolbar input { display: block; width: 100%; margin: 6px 0 0; }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      html { scroll-padding-top: 0; }
+      body { background: #fff; font-size: 11pt; }
+      .toolbar, .skip-link, .print-btn, .region-toolbar { display: none !important; }
+      .hero { break-after: page; }
+      .hero-inner { max-width: none; padding: 28mm 12mm 22mm; }
+      .report { max-width: none; padding: 0; }
+      .notice { margin: 0 0 8mm; }
+      .section { margin: 0 0 8mm; padding: 8mm; border-radius: 0; box-shadow: none; break-before: page; }
+      .section:first-of-type { break-before: auto; }
+      .mini-card, .method-item, .formula-card, .result-metric, .insight, .interpretation-item, .limit-card { break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+      table { break-inside: auto; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .regional-table { min-width: 0; }
+      .regional-table th, .regional-table td { padding: 4px 5px; font-size: 8px; }
+      .regional-table tr[hidden] { display: table-row !important; }
+      .sources { break-before: page; }
+      .report-footer { margin-top: 8mm; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#problema">Ir al contenido</a>
+
+  <header class="toolbar" aria-label="Barra del reporte">
+    <div class="toolbar-title">
+      <div class="mini-brand" aria-hidden="true"><b>MINSA</b><b>DSAME</b></div>
+      <div><strong>Necesidad de CSMC</strong><span>Reporte técnico-ejecutivo · 2026</span></div>
+    </div>
+    <nav aria-label="Secciones del reporte">
+      <a href="#problema">Problema</a>
+      <a href="#pregunta">Pregunta</a>
+      <a href="#metodologia">Metodología</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#interpretacion">Interpretación</a>
+    </nav>
+    <button class="print-btn" type="button" onclick="window.print()">Imprimir / PDF</button>
+  </header>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="kicker">Reporte técnico-ejecutivo</div>
+      <h1>Estimación de necesidad y brecha territorial de CSMC en el Perú</h1>
+      <p class="hero-lead">Comparación del estándar fijo de un centro por 60&nbsp;000 habitantes con un modelo territorial ajustado por densidad poblacional.</p>
+      <div class="hero-meta">
+        <span>Corte de planificación: 2026</span>
+        <span>Serie de apoyo: 2021–2025</span>
+        <span>29 unidades territoriales</span>
+        <span>Análisis Dra. Caballero</span>
+      </div>
+      <div class="metric-grid" aria-label="Resumen ejecutivo">
+        <div class="hero-metric"><strong>593</strong><span>CSMC equivalentes requeridos por la regla fija</span></div>
+        <div class="hero-metric recommended"><strong>641</strong><span>CSMC equivalentes en el escenario territorial central</span></div>
+        <div class="hero-metric"><strong>294</strong><span>centros con estado ACTIVO en el directorio 2026</span></div>
+        <div class="hero-metric"><strong>347</strong><span>brecha territorial accionable frente a la oferta activa</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="report" id="contenido">
+    <aside class="notice" aria-label="Advertencia metodológica">
+      <b>!</b>
+      <p><b>Alcance del reporte.</b> La salida es una estimación demográfica-territorial de capacidad equivalente. No es una medición de necesidad clínica, prevalencia, demanda efectiva ni productividad funcional de los CSMC.</p>
+    </aside>
+
+    <section class="section" id="problema">
+      <div class="section-heading">
+        <div class="section-no">1</div>
+        <div><h2>Problema</h2><p class="section-subtitle">Una razón poblacional única no representa por completo el esfuerzo territorial de cobertura.</p></div>
+      </div>
+      <p class="lead">El estándar de un Centro de Salud Mental Comunitaria por cada 60&nbsp;000 habitantes ofrece un piso transparente para dimensionar la red. Sin embargo, asigna la misma capacidad a territorios con igual población aunque sus condiciones de acceso sean distintas. En regiones extensas y poco densas, un centro debe cubrir mayores distancias y una población más dispersa.</p>
+      <p class="lead">El problema operativo es doble: estimar cuánta capacidad requiere el país y ubicar dónde la oferta activa es menor que el requerimiento. Además, el directorio 2026 contiene definiciones de oferta que no son equivalentes: 294 centros activos, 296 registros con fecha y 306 registros en el inventario potencial.</p>
+
+      <div class="three-grid">
+        <article class="mini-card"><div class="icon">P</div><h3>Piso poblacional</h3><p>La regla de 60&nbsp;000 habitantes es útil como mínimo nacional, pero no debe ser el único estimador.</p></article>
+        <article class="mini-card"><div class="icon">T</div><h3>Dificultad territorial</h3><p>La baja densidad aumenta el esfuerzo de cobertura, aunque no demuestra mayor carga clínica.</p></article>
+        <article class="mini-card"><div class="icon">O</div><h3>Oferta efectiva</h3><p>Los centros en proceso o solo fechados no equivalen automáticamente a capacidad operativa actual.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="pregunta">
+      <div class="section-heading">
+        <div class="section-no">2</div>
+        <div><h2>Pregunta</h2><p class="section-subtitle">La pregunta prioriza una decisión de planificación nacional y territorial.</p></div>
+      </div>
+      <div class="question-box">
+        <span class="question-label">Pregunta principal</span>
+        <p class="question-text">¿Cuántos CSMC equivalentes requiere el Perú en 2026 al conservar el piso de un centro por 60&nbsp;000 habitantes y añadir un ajuste por densidad poblacional, y cuál es la brecha de cada territorio frente a la oferta activa?</p>
+      </div>
+      <div class="estimand"><strong>Estimando principal</strong><span>Suma de brechas territoriales positivas del modelo B absoluto continuo central frente a los CSMC con estado <b>ACTIVO</b>. Los excedentes de una región no compensan déficits en otra.</span></div>
+    </section>
+
+    <section class="section" id="metodologia">
+      <div class="section-heading">
+        <div class="section-no">3</div>
+        <div><h2>Metodología</h2><p class="section-subtitle">Modelo ecológico de planificación con análisis de sensibilidad.</p></div>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-list">
+          <article class="method-item"><div><h3>Diseño y unidades</h3><p>Fotografía transversal de planificación 2026 para 29 unidades. Lima agregada se reemplazó por Lima Región y las cuatro DIRIS.</p></div></article>
+          <article class="method-item"><div><h3>Fuentes</h3><p>Población proyectada, superficie y densidad de INEI; oferta del directorio MINSA 2026; serie región-año 2021–2025 para contexto.</p></div></article>
+          <article class="method-item"><div><h3>Oferta primaria</h3><p>Se usaron 294 centros con estado ACTIVO. Los 306 registros del inventario se conservaron como sensibilidad potencial.</p></div></article>
+          <article class="method-item"><div><h3>Brecha accionable</h3><p>Para cada territorio: máximo entre requerimiento menos oferta activa y cero. Luego se sumaron las brechas positivas.</p></div></article>
+          <article class="method-item"><div><h3>Control de calidad</h3><p>125 filas históricas y 29 unidades 2026; claves únicas, población reconciliada, inventario 306/294 y 12 de 12 controles aprobados.</p></div></article>
+        </div>
+
+        <div class="formula-panel">
+          <article class="formula-card">
+            <h3>Modelo A · estándar fijo</h3>
+            <div class="formula">A = techo(P / 60&nbsp;000)</div>
+            <div class="formula-small">P es la población de cada unidad territorial. Cada resultado se redondea hacia arriba.</div>
+          </article>
+          <article class="formula-card">
+            <h3>Modelo B · ajuste territorial</h3>
+            <div class="formula">B = techo[(P / 60&nbsp;000) × N(d)]</div>
+            <div class="formula-small">d es la densidad poblacional. El escenario central restringe N entre 1,00 y 1,50.</div>
+            <div class="anchors">
+              <div class="anchor"><strong>d ≤ 5</strong>N = 1,50</div>
+              <div class="anchor"><strong>5 &lt; d &lt; 50</strong>interpolación logarítmica</div>
+              <div class="anchor"><strong>d ≥ 50</strong>N = 1,00</div>
+            </div>
+          </article>
+          <article class="formula-card">
+            <h3>Interpolación del escenario central</h3>
+            <div class="formula" style="font-size:16px;">N(d) = 1 + 0,50 × ln(50/d) / ln(10)</div>
+            <div class="formula-small">Sensibilidades: N máximo 1,25 (bajo), 1,50 (central) y 2,00 (alto). N nunca reduce el piso poblacional.</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="method-note"><b>Supuesto territorial.</b> La densidad es una proxy ecológica reproducible. No mide tiempo de viaje, ruralidad, distribución intrarregional, accesibilidad observada ni necesidad clínica. Para las DIRIS se usó un límite inferior conservador de densidad; las cuatro permanecen por encima de 50 hab./km² y por ello N=1 en el modelo absoluto.</div>
+    </section>
+
+    <section class="section" id="resultados">
+      <div class="section-heading">
+        <div class="section-no">4</div>
+        <div><h2>Resultados</h2><p class="section-subtitle">El escenario central estima 641 CSMC equivalentes y una brecha accionable de 347.</p></div>
+      </div>
+
+      <div class="result-metrics">
+        <article class="result-metric"><strong>34,64 M</strong><span>población de planificación 2026</span></article>
+        <article class="result-metric"><strong>593</strong><span>requerimiento del modelo A</span></article>
+        <article class="result-metric primary"><strong>641</strong><span>requerimiento del modelo B central</span></article>
+        <article class="result-metric gap"><strong>347</strong><span>brecha B accionable frente a 294 activos</span></article>
+      </div>
+
+      <div class="result-block">
+        <h3>4.1 Escenarios nacionales de planificación</h3>
+        <p>El ajuste territorial central añade 48 equivalentes, un incremento de 8,1% sobre el estándar fijo. El rango de sensibilidad del modelo B es 618–695.</p>
+        <div class="scenario-list" aria-label="Escenarios nacionales 2026">
+          <div class="scenario-row"><span class="scenario-name">Modelo A · fijo</span><div class="bar-track"><div class="bar-fill" style="width:85.3%"></div></div><span class="scenario-required">593</span><span class="scenario-gap">Brecha 301</span></div>
+          <div class="scenario-row"><span class="scenario-name">Modelo B · bajo</span><div class="bar-track"><div class="bar-fill" style="width:88.9%"></div></div><span class="scenario-required">618</span><span class="scenario-gap">Brecha 325</span></div>
+          <div class="scenario-row central"><span class="scenario-name">Modelo B · central</span><div class="bar-track"><div class="bar-fill" style="width:92.2%"></div></div><span class="scenario-required">641</span><span class="scenario-gap">Brecha 347</span></div>
+          <div class="scenario-row"><span class="scenario-name">Modelo B · alto</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="scenario-required">695</span><span class="scenario-gap">Brecha 401</span></div>
+        </div>
+        <div class="insights">
+          <div class="insight"><strong>217 / 347</strong><span>62,5% de la brecha se concentra en diez territorios.</span></div>
+          <div class="insight"><strong>110</strong><span>brecha conjunta de las cuatro DIRIS de Lima: 31,7% del total.</span></div>
+          <div class="insight"><strong>Loreto +9</strong><span>mayor corrección territorial sobre el requerimiento fijo.</span></div>
+        </div>
+      </div>
+
+      <div class="result-block">
+        <h3>4.2 Serie de apoyo 2021–2025</h3>
+        <p>La oferta fechada creció y la brecha modelada disminuyó, pero permaneció elevada. Esta serie usa centros con fecha y no debe mezclarse sin etiqueta con la definición estricta ACTIVO de 2026.</p>
+        <div class="table-wrap">
+          <table aria-label="Resultados nacionales 2021 a 2025">
+            <thead><tr><th>Año</th><th>Población</th><th>Oferta fechada</th><th>Req. A</th><th>Brecha A</th><th>Req. B central</th><th>Brecha B central</th></tr></thead>
+            <tbody>
+              <tr><td>2021</td><td>33&nbsp;035&nbsp;304</td><td>203</td><td>565</td><td>362</td><td>615</td><td>412</td></tr>
+              <tr><td>2022</td><td>33&nbsp;396&nbsp;698</td><td>245</td><td>572</td><td>328</td><td>619</td><td>374</td></tr>
+              <tr><td>2023</td><td>33&nbsp;725&nbsp;844</td><td>264</td><td>576</td><td>313</td><td>624</td><td>360</td></tr>
+              <tr><td>2024</td><td>34&nbsp;038&nbsp;457</td><td>278</td><td>582</td><td>305</td><td>629</td><td>351</td></tr>
+              <tr><td>2025</td><td>34&nbsp;350&nbsp;244</td><td>293</td><td>587</td><td>295</td><td>635</td><td>342</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="historical-note">Brecha accionable = suma de déficits positivos. Los excedentes regionales no se descuentan de déficits en otra región.</div>
+      </div>
+
+      <div class="result-block">
+        <h3>4.3 Brecha territorial completa, 2026</h3>
+        <p>La tabla presenta las 29 unidades de planificación en orden alfabético. La columna principal es la brecha B central frente a los centros activos.</p>
+
+        <div class="region-toolbar">
+          <label for="regionSearch">Buscar territorio <input id="regionSearch" type="search" placeholder="Ejemplo: Loreto o Lima" autocomplete="off"></label>
+          <span class="region-count" id="regionCount" aria-live="polite">29 de 29 territorios</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="regional-table" id="regionalTable" aria-label="Brecha completa por territorio 2026">
+            <thead><tr><th>Territorio</th><th>Población</th><th>Densidad<br>hab./km²</th><th>N central</th><th>Activos</th><th>Req. A</th><th>Req. B</th><th>Brecha B</th></tr></thead>
+            <tbody>
+              <tr data-region="amazonas"><td>Amazonas</td><td>437&nbsp;466</td><td>11,15</td><td>1,326</td><td>6</td><td>8</td><td>10</td><td><span class="gap-badge low">4</span></td></tr>
+              <tr data-region="ancash"><td>Áncash</td><td>1&nbsp;201&nbsp;423</td><td>33,48</td><td>1,087</td><td>10</td><td>21</td><td>22</td><td><span class="gap-badge medium">12</span></td></tr>
+              <tr data-region="apurimac"><td>Apurímac</td><td>419&nbsp;757</td><td>20,09</td><td>1,198</td><td>8</td><td>7</td><td>9</td><td><span class="gap-badge low">1</span></td></tr>
+              <tr data-region="arequipa"><td>Arequipa</td><td>1&nbsp;655&nbsp;634</td><td>26,14</td><td>1,141</td><td>15</td><td>28</td><td>32</td><td><span class="gap-badge">17</span></td></tr>
+              <tr data-region="ayacucho"><td>Ayacucho</td><td>664&nbsp;795</td><td>15,17</td><td>1,259</td><td>8</td><td>12</td><td>14</td><td><span class="gap-badge low">6</span></td></tr>
+              <tr data-region="cajamarca"><td>Cajamarca</td><td>1&nbsp;444&nbsp;740</td><td>43,38</td><td>1,031</td><td>12</td><td>25</td><td>25</td><td><span class="gap-badge medium">13</span></td></tr>
+              <tr data-region="callao"><td>Callao</td><td>1&nbsp;239&nbsp;122</td><td>8&nbsp;492,95</td><td>1,000</td><td>6</td><td>21</td><td>21</td><td><span class="gap-badge">15</span></td></tr>
+              <tr data-region="cusco"><td>Cusco</td><td>1&nbsp;400&nbsp;488</td><td>19,45</td><td>1,205</td><td>13</td><td>24</td><td>29</td><td><span class="gap-badge">16</span></td></tr>
+              <tr data-region="diris lima centro"><td>DIRIS Lima Centro</td><td>2&nbsp;939&nbsp;234</td><td>1&nbsp;123,17</td><td>1,000</td><td>17</td><td>49</td><td>49</td><td><span class="gap-badge">32</span></td></tr>
+              <tr data-region="diris lima este"><td>DIRIS Lima Este</td><td>1&nbsp;793&nbsp;483</td><td>685,34</td><td>1,000</td><td>13</td><td>30</td><td>30</td><td><span class="gap-badge">17</span></td></tr>
+              <tr data-region="diris lima norte"><td>DIRIS Lima Norte</td><td>3&nbsp;233&nbsp;864</td><td>1&nbsp;235,76</td><td>1,000</td><td>15</td><td>54</td><td>54</td><td><span class="gap-badge">39</span></td></tr>
+              <tr data-region="diris lima sur"><td>DIRIS Lima Sur</td><td>2&nbsp;591&nbsp;914</td><td>990,45</td><td>1,000</td><td>22</td><td>44</td><td>44</td><td><span class="gap-badge">22</span></td></tr>
+              <tr data-region="huancavelica"><td>Huancavelica</td><td>318&nbsp;937</td><td>14,42</td><td>1,270</td><td>6</td><td>6</td><td>7</td><td><span class="gap-badge low">1</span></td></tr>
+              <tr data-region="huanuco"><td>Huánuco</td><td>738&nbsp;383</td><td>19,81</td><td>1,201</td><td>9</td><td>13</td><td>15</td><td><span class="gap-badge low">6</span></td></tr>
+              <tr data-region="ica"><td>Ica</td><td>1&nbsp;093&nbsp;440</td><td>51,27</td><td>1,000</td><td>9</td><td>19</td><td>19</td><td><span class="gap-badge medium">10</span></td></tr>
+              <tr data-region="junin"><td>Junín</td><td>1&nbsp;375&nbsp;909</td><td>35,80</td><td>1,073</td><td>14</td><td>23</td><td>25</td><td><span class="gap-badge medium">11</span></td></tr>
+              <tr data-region="la libertad"><td>La Libertad</td><td>2&nbsp;170&nbsp;675</td><td>85,12</td><td>1,000</td><td>16</td><td>37</td><td>37</td><td><span class="gap-badge">21</span></td></tr>
+              <tr data-region="lambayeque"><td>Lambayeque</td><td>1&nbsp;383&nbsp;644</td><td>95,56</td><td>1,000</td><td>10</td><td>24</td><td>24</td><td><span class="gap-badge medium">14</span></td></tr>
+              <tr data-region="lima region"><td>Lima Región</td><td>1&nbsp;032&nbsp;766</td><td>32,06</td><td>1,096</td><td>11</td><td>18</td><td>19</td><td><span class="gap-badge medium">8</span></td></tr>
+              <tr data-region="loreto"><td>Loreto</td><td>1&nbsp;068&nbsp;100</td><td>2,90</td><td>1,500</td><td>9</td><td>18</td><td>27</td><td><span class="gap-badge">18</span></td></tr>
+              <tr data-region="madre de dios"><td>Madre de Dios</td><td>212&nbsp;875</td><td>2,50</td><td>1,500</td><td>2</td><td>4</td><td>6</td><td><span class="gap-badge low">4</span></td></tr>
+              <tr data-region="moquegua"><td>Moquegua</td><td>205&nbsp;533</td><td>13,06</td><td>1,291</td><td>5</td><td>4</td><td>5</td><td><span class="gap-badge zero">0</span></td></tr>
+              <tr data-region="pasco"><td>Pasco</td><td>264&nbsp;143</td><td>10,55</td><td>1,338</td><td>3</td><td>5</td><td>6</td><td><span class="gap-badge low">3</span></td></tr>
+              <tr data-region="piura"><td>Piura</td><td>2&nbsp;194&nbsp;928</td><td>61,56</td><td>1,000</td><td>17</td><td>37</td><td>37</td><td><span class="gap-badge">20</span></td></tr>
+              <tr data-region="puno"><td>Puno</td><td>1&nbsp;202&nbsp;840</td><td>17,95</td><td>1,222</td><td>16</td><td>21</td><td>25</td><td><span class="gap-badge medium">9</span></td></tr>
+              <tr data-region="san martin"><td>San Martín</td><td>958&nbsp;076</td><td>18,68</td><td>1,214</td><td>8</td><td>16</td><td>20</td><td><span class="gap-badge medium">12</span></td></tr>
+              <tr data-region="tacna"><td>Tacna</td><td>406&nbsp;379</td><td>25,28</td><td>1,148</td><td>5</td><td>7</td><td>8</td><td><span class="gap-badge low">3</span></td></tr>
+              <tr data-region="tumbes"><td>Tumbes</td><td>335&nbsp;364</td><td>71,82</td><td>1,000</td><td>3</td><td>6</td><td>6</td><td><span class="gap-badge low">3</span></td></tr>
+              <tr data-region="ucayali"><td>Ucayali</td><td>660&nbsp;134</td><td>6,46</td><td>1,444</td><td>6</td><td>12</td><td>16</td><td><span class="gap-badge medium">10</span></td></tr>
+            </tbody>
+            <tfoot><tr><td>Total</td><td>34&nbsp;644&nbsp;046</td><td>—</td><td>—</td><td>294</td><td>593</td><td>641</td><td>347</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="historical-note">La densidad de las cuatro DIRIS es una cota inferior conservadora calculada con el área completa de Lima Metropolitana. El modelo absoluto conserva N=1 porque las cuatro cotas superan 50 hab./km².</div>
+      </div>
+    </section>
+
+    <section class="section" id="interpretacion">
+      <div class="section-heading">
+        <div class="section-no">5</div>
+        <div><h2>Interpretación</h2><p class="section-subtitle">La red requiere dos cifras complementarias: un piso nacional y una capa territorial.</p></div>
+      </div>
+
+      <div class="interpretation-list">
+        <article class="interpretation-item">
+          <div class="finding"><span class="cell-label">Hallazgo</span><p>El modelo fijo requiere 593 equivalentes; el escenario territorial central requiere 641.</p></div>
+          <div class="meaning"><span class="cell-label">Interpretación</span><p>La regla de 60&nbsp;000 debe mantenerse como mínimo. La diferencia de 48 equivalentes representa una corrección de acceso territorial, no mayor prevalencia clínica.</p></div>
+        </article>
+        <article class="interpretation-item">
+          <div class="finding"><span class="cell-label">Hallazgo</span><p>Lima concentra brechas grandes aunque N=1; Loreto recibe la mayor corrección por densidad.</p></div>
+          <div class="meaning"><span class="cell-label">Interpretación</span><p>Existen dos mecanismos distintos: volumen poblacional en áreas urbanas y dificultad de alcance en áreas dispersas. Ambos deben entrar en la priorización.</p></div>
+        </article>
+        <article class="interpretation-item">
+          <div class="finding"><span class="cell-label">Hallazgo</span><p>La brecha central es 347 con 294 activos y 335 si todo el inventario potencial de 306 estuviera operativo.</p></div>
+          <div class="meaning"><span class="cell-label">Interpretación</span><p>Activar los centros en proceso es necesario, pero no elimina la brecha estructural. La planificación no debe contar capacidad potencial como disponible.</p></div>
+        </article>
+        <article class="interpretation-item">
+          <div class="finding"><span class="cell-label">Hallazgo</span><p>Diez territorios reúnen 217 de los 347 equivalentes faltantes.</p></div>
+          <div class="meaning"><span class="cell-label">Interpretación</span><p>Una primera fase focalizada puede capturar 62,5% de la brecha, pero el plan nacional debe conservar los déficits menores y no compensarlos entre regiones.</p></div>
+        </article>
+      </div>
+
+      <div class="recommendation-box">
+        <h3>Recomendación ejecutiva</h3>
+        <p>Oficializar <b>593 CSMC equivalentes</b> como piso poblacional y utilizar <b>641 equivalentes</b> como escenario central de programación territorial. La brecha de <b>347</b> debe traducirse en una cartera diferenciada de CSMC completos, puntos satélite, equipos móviles y soporte remoto, según geografía y capacidad local; no en 347 edificios idénticos.</p>
+      </div>
+
+      <div class="limits">
+        <article class="limit-card"><h3>Límite territorial</h3><p>La densidad regional media no representa dispersión intrarregional, ruralidad ni tiempos reales de viaje.</p></article>
+        <article class="limit-card"><h3>Límite clínico</h3><p>El modelo no incorpora prevalencia, severidad, proporción que requiere CSMC ni contactos anuales.</p></article>
+        <article class="limit-card"><h3>Límite de capacidad</h3><p>Una sede física no garantiza dotación, productividad, calidad o capacidad funcional equivalente.</p></article>
+        <article class="limit-card"><h3>Siguiente validación</h3><p>Completar los modelos C clínico y D híbrido con parámetros trazables de demanda y capacidad antes de llamarlo estimación clínica.</p></article>
+      </div>
+    </section>
+
+    <section class="sources" aria-label="Fuentes y trazabilidad">
+      <h2>Fuentes y trazabilidad</h2>
+      <ul>
+        <li>Proyecciones de población INEI 2021–2026 y superficie regional INEI.</li>
+        <li>Directorio MINSA 2026: 306 registros, 294 activos y 10 en proceso.</li>
+        <li><a href="modelos_necesidad_csmc_2021_2026.xlsx">Libro de trabajo con modelos, parámetros, fuentes y QA</a>.</li>
+        <li><a href="modelos_necesidad_csmc_planificacion_2026.csv">Base plana de planificación 2026</a> y <a href="modelos_necesidad_csmc_region_year_2021_2025.csv">serie región-año 2021–2025</a>.</li>
+        <li><a href="QA-MODELOS-CSMC.md">Reporte de control: 12/12 verificaciones aprobadas</a>.</li>
+      </ul>
+    </section>
+
+    <footer class="report-footer">Reporte generado dentro de la célula dataset-analisis-dra-caballero · Corte 2026 · Última actualización: 2026-07-14</footer>
+  </main>
+
+  <script>
+    (() => {
+      const input = document.getElementById('regionSearch');
+      const rows = Array.from(document.querySelectorAll('#regionalTable tbody tr'));
+      const count = document.getElementById('regionCount');
+      const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+      input.addEventListener('input', () => {
+        const query = normalize(input.value);
+        let visible = 0;
+        rows.forEach(row => {
+          const match = normalize(row.dataset.region).includes(query);
+          row.hidden = !match;
+          if (match) visible += 1;
+        });
+        count.textContent = `${visible} de ${rows.length} territorios`;
+      });
+    })();
+  </script>
+</body>
+</html>
